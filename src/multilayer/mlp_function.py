@@ -25,16 +25,16 @@ def mlp(
         build_normalization_layer(
             normalization_layer, hiddens[0], group_norm_division_factor
         ),
-        activation(),
+        activation[0](),
     ]
-    for a, b in zip(hiddens[:-1], hiddens[1:]):
+    for i, (a, b) in enumerate(zip(hiddens[:-1], hiddens[1:])):
         layers.extend(
             [
                 torch.nn.Linear(a, b, bias=False),
                 build_normalization_layer(
                     normalization_layer, b, group_norm_division_factor
                 ),
-                activation(),
+                activation[i](),
             ]
         )
     layers.append(torch.nn.Linear(hiddens[-1], output_dimension))
