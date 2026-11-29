@@ -34,7 +34,7 @@ def mlp(
                 build_normalization_layer(
                     normalization_layer, b, group_norm_division_factor
                 ),
-                activation[i](),
+                activation[i + 1](),
             ]
         )
     layers.append(torch.nn.Linear(hiddens[-1], output_dimension))
