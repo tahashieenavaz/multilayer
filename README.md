@@ -2,7 +2,7 @@
 
 **A lightweight PyTorch utility for building multilayer perceptrons (MLPs) with minimal boilerplate.**
 
-`multilayer` provides a simple, flexible interface for constructing feedforward neural networks without manually defining repetitive `Linear`, `LayerNorm`, and activation layers.
+`multilayer` provides a simple, flexible interface for constructing feedforward neural networks without manually defining repetitive `Linear`, normalization, and activation layers.
 
 ## Installation
 
