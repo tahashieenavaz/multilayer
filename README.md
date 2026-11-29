@@ -68,3 +68,12 @@ Sequential(
   (9): Linear(in_features=256, out_features=37, bias=True)
 )
 ```
+
+Alternatively, you can pass a list of modules whose length must be equal to length of your hidden layers, if you wish to customize the activation of each layer:
+
+
+```python
+from multilayer import mlp
+
+block = mlp(10, 37, 32, 64, 128, activation=[torch.nn.ReLU, torch.nn.Tanh, torch.nn.SiLU])
+```
