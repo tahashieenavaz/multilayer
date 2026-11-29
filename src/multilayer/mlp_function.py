@@ -1,6 +1,6 @@
 import torch
 from .build_normalization_layer import build_normalization_layer
-from typing import Type
+from typing import Type, Optional
 from multilayer.enums import NormalizationLayersEnum
 
 
@@ -9,7 +9,7 @@ def mlp(
     output_dimension: int,
     *hiddens: list[int],
     activation: Type[torch.nn.Module] | list[Type[torch.nn.Module]] = torch.nn.GELU,
-    output_activation: Type[torch.nn.Module] = torch.nn.Identity,
+    output_activation: Optional[Type[torch.nn.Module]] = None,
     normalization_layer: NormalizationLayersEnum = "layernorm",
     group_norm_division_factor: int = 8,
 ):
@@ -39,5 +39,8 @@ def mlp(
             ]
         )
     layers.append(torch.nn.Linear(hiddens[-1], output_dimension))
-    layers.append(output_activation())
+
+    if output_activation is not None:
+        layers.append(output_activation())
+
     return torch.nn.Sequential(*layers)
