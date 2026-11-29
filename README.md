@@ -15,3 +15,19 @@ git clone git@github.com:tahashieenavaz/multilayer.git
 pip install -e .
 ```
 
+### Examples
+
+```py
+from multilayer import mlp
+
+encoder = mlp(32 * 32, 10, 512)
+
+# instead of ↓
+
+encoder = torch.nn.Sequential(
+    torch.nn.Linear(32 * 32, 512, bias=False),
+    torch.nn.LayerNorm(512),
+    torch.nn.GELU(),
+    torch.nn.Linear(512, 10),
+)
+```
