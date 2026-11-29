@@ -53,3 +53,18 @@ from multilayer import mlp
 
 feedforward = mlp(10, 37, 256, 512, 256, activation=torch.nn.Tanh)
 ```
+
+```
+Sequential(
+  (0): Linear(in_features=10, out_features=256, bias=False)
+  (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True, bias=True)
+  (2): Tanh()
+  (3): Linear(in_features=256, out_features=512, bias=False)
+  (4): LayerNorm((512,), eps=1e-05, elementwise_affine=True, bias=True)
+  (5): Tanh()
+  (6): Linear(in_features=512, out_features=256, bias=False)
+  (7): LayerNorm((256,), eps=1e-05, elementwise_affine=True, bias=True)
+  (8): Tanh()
+  (9): Linear(in_features=256, out_features=37, bias=True)
+)
+```
