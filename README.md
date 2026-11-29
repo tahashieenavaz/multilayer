@@ -40,4 +40,16 @@ encoder = torch.nn.Sequential(
 from multilayer import multilayer, mlp
 
 assert multilayer == mlp
+
+# they are the same thing
+```
+
+### Customize Activation
+
+You need to pass the activation function as a `torch.nn.Module`:
+
+```python
+from multilayer import mlp
+
+feedforward = mlp(10, 37, 256, 512, 256, activation=torch.nn.Tanh)
 ```
