@@ -1,5 +1,16 @@
 # multilayer
 
+[![PyPI version](https://img.shields.io/pypi/v/multilayer)](https://pypi.org/project/multilayer/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/multilayer)](https://pypi.org/project/multilayer/)
+[![Python versions](https://img.shields.io/pypi/pyversions/multilayer)](https://pypi.org/project/multilayer/)
+[![License](https://img.shields.io/pypi/l/multilayer)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/tahashieenavaz/multilayer)](https://github.com/tahashieenavaz/multilayer/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/tahashieenavaz/multilayer)](https://github.com/tahashieenavaz/multilayer/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/tahashieenavaz/multilayer)](https://github.com/tahashieenavaz/multilayer/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/tahashieenavaz/multilayer)](https://github.com/tahashieenavaz/multilayer/commits)
+[![GitHub contributors](https://img.shields.io/github/contributors/tahashieenavaz/multilayer)](https://github.com/tahashieenavaz/multilayer/graphs/contributors)
+[![Built with PyTorch](https://img.shields.io/badge/Built%20with-PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+
 **A lightweight PyTorch utility for building multilayer perceptrons (MLPs) with minimal boilerplate.**
 
 `multilayer` provides a simple, flexible interface for constructing feedforward neural networks without manually defining repetitive `Linear`, normalization, and activation layers.
