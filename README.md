@@ -1,6 +1,4 @@
-# MultiLayer
-
-### Installation
+## Installation
 
 Use PyPI for production: 
 
@@ -15,7 +13,9 @@ git clone git@github.com:tahashieenavaz/multilayer.git
 pip install -e .
 ```
 
-### Examples
+## Examples
+
+### Basic Usage
 
 ```py
 from multilayer import mlp
@@ -30,4 +30,12 @@ encoder = torch.nn.Sequential(
     torch.nn.GELU(),
     torch.nn.Linear(512, 10),
 )
+```
+
+### Alias Functions
+
+```python
+from multilayer import multilayer, mlp
+
+assert multilayer == mlp
 ```
