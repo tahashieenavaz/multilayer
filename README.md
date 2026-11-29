@@ -20,6 +20,8 @@ pip install -e .
 ```py
 from multilayer import mlp
 
+# use ↓
+
 encoder = mlp(32 * 32, 10, 512)
 
 # instead of ↓
