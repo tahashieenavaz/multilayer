@@ -1,14 +1,7 @@
 import torch
 from .build_normalization_layer import build_normalization_layer
 from typing import Type
-from enum import StrEnum
-
-
-class NormalizationLayersEnum(StrEnum):
-    LayerNorm = "layernorm"
-    Layer = "layer"
-    GroupNorm = "groupnorm"
-    Group = "group"
+from multilayer.enums import NormalizationLayersEnum
 
 
 def mlp(
