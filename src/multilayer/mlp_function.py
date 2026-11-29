@@ -8,7 +8,7 @@ def mlp(
     input_dimension: int,
     output_dimension: int,
     *hiddens: list[int],
-    activation: Type[torch.nn.Module] = torch.nn.GELU,
+    activation: Type[torch.nn.Module] | list[Type[torch.nn.Module]] = torch.nn.GELU,
     normalization_layer: NormalizationLayersEnum = "layernorm",
     group_norm_division_factor: int = 8,
 ):
