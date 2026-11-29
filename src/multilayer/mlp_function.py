@@ -12,6 +12,14 @@ def mlp(
     normalization_layer: NormalizationLayersEnum = "layernorm",
     group_norm_division_factor: int = 8,
 ):
+    if isinstance(activation, list):
+        if len(activation) != len(hiddens):
+            raise Exception(
+                "The size of activations provided does not match with the number of hidden layers."
+            )
+    else:
+        activation = [activation] * len(hiddens)
+
     layers = [
         torch.nn.Linear(input_dimension, hiddens[0], bias=False),
         build_normalization_layer(
