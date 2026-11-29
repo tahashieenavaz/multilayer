@@ -1,31 +1,43 @@
+# multilayer
+
+**A lightweight PyTorch utility for building multilayer perceptrons (MLPs) with minimal boilerplate.**
+
+`multilayer` provides a simple, flexible interface for constructing feedforward neural networks without manually defining repetitive `Linear`, `LayerNorm`, and activation layers.
+
 ## Installation
 
-Use PyPI for production: 
+Install the latest stable release from PyPI:
 
 ```bash
 pip install multilayer
 ```
 
-For development, first clone the repo then use `-e` flag. 
+### Install from Source
+
+To install the latest development version, clone the repository and install it in editable mode:
 
 ```bash
 git clone git@github.com:tahashieenavaz/multilayer.git
+cd multilayer
 pip install -e .
 ```
 
-## Examples
+## Usage
 
 ### Basic Usage
 
-```py
+Create a multilayer perceptron with a single function call:
+
+```python
+import torch
 from multilayer import mlp
 
-# use ↓
-
 encoder = mlp(32 * 32, 10, 512)
+```
 
-# instead of ↓
+This is equivalent to manually defining the following PyTorch module:
 
+```python
 encoder = torch.nn.Sequential(
     torch.nn.Linear(32 * 32, 512, bias=False),
     torch.nn.LayerNorm(512),
@@ -34,27 +46,43 @@ encoder = torch.nn.Sequential(
 )
 ```
 
-### Alias Functions
+The `mlp` function automatically constructs the corresponding network architecture, reducing boilerplate and keeping your model definitions concise.
+
+### Function Aliases
+
+`multilayer` and `mlp` are interchangeable aliases:
 
 ```python
 from multilayer import multilayer, mlp
 
 assert multilayer == mlp
-
-# they are the same thing
 ```
 
-### Customize Activation
+Both functions provide exactly the same functionality.
 
-You need to pass the activation function as a `torch.nn.Module`:
+### Custom Activation Functions
+
+By default, `mlp` uses GELU as its activation function. You can customize this behavior by passing a PyTorch activation module.
+
+For example, to use `Tanh` instead:
 
 ```python
+import torch
 from multilayer import mlp
 
-feedforward = mlp(10, 37, 256, 512, 256, activation=torch.nn.Tanh)
+feedforward = mlp(
+    10,
+    37,
+    256,
+    512,
+    256,
+    activation=torch.nn.Tanh,
+)
 ```
 
-```
+This produces the following architecture:
+
+```text
 Sequential(
   (0): Linear(in_features=10, out_features=256, bias=False)
   (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True, bias=True)
@@ -69,11 +97,32 @@ Sequential(
 )
 ```
 
-Alternatively, you can pass a list of modules whose length must be equal to length of your hidden layers, if you wish to customize the activation of each layer:
+### Layer-Specific Activation Functions
 
+For more granular control, you can provide a list of activation modules.
+
+The list must contain exactly one activation per hidden layer, allowing you to use different activation functions throughout the network.
 
 ```python
+import torch
 from multilayer import mlp
 
-block = mlp(10, 37, 32, 64, 128, activation=[torch.nn.ReLU, torch.nn.Tanh, torch.nn.SiLU])
+block = mlp(
+    10,
+    37,
+    32,
+    64,
+    128,
+    activation=[
+        torch.nn.ReLU,
+        torch.nn.Tanh,
+        torch.nn.SiLU,
+    ],
+)
 ```
+
+This allows you to mix and match activation functions while keeping the network definition compact.
+
+## License
+
+See the repository for license information.
